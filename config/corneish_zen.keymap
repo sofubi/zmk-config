@@ -62,26 +62,31 @@
             timeout-ms = <50>;
             key-positions = <18 19>;
             bindings = <&kp BSPC>;
+            require-prior-idle-ms = <125>;
         };
         combo_enter {
             timeout-ms = <50>;
             key-positions = <12 13>;
             bindings = <&kp RET>;
+            require-prior-idle-ms = <125>;
         };
         combo_tab {
             timeout-ms = <50>;
             key-positions = <10 11>;
             bindings = <&kp TAB>;
+            require-prior-idle-ms = <125>;
         };
         combo_esc {
             timeout-ms = <50>;
             key-positions = <0 1>;
             bindings = <&kp ESC>;
+            require-prior-idle-ms = <125>;
         };
         combo_jkesc {
             timeout-ms = <50>;
             key-positions = <16 17>;
             bindings = <&kp ESC>;
+            require-prior-idle-ms = <125>;
         };
     };
 
@@ -117,7 +122,7 @@
         nav {
             bindings = <
   &trans    &trans    &kp PG_UP  &trans     &trans    &trans  &trans        &trans  &trans        &trans
-  &kp LEFT  &kp UP    &kp DOWN   &kp RIGHT  &trans    &trans  &kp LEFT_GUI  &none   &kp LC(LALT)  &kp LC(LA(LSHFT))
+  &kp LEFT  &kp DOWN    &kp UP   &kp RIGHT  &trans    &trans  &kp LEFT_GUI  &none   &kp LC(LALT)  &kp LC(LA(LSHFT))
   &trans    &kp HOME  &kp PG_DN  &kp END    &trans    &trans  &trans        &trans  &trans        &trans
                       &trans     &trans     &trans    &trans  &trans        &trans
             >;
