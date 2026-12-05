@@ -1,6 +1,21 @@
 name: Build ZMK firmware
 on: [push, pull_request, workflow_dispatch]
 
+# Two builds, each with its own config directory and west manifest, because the
+# reusable workflow resolves the ZMK revision from the config directory it is
+# pointed at (west init -l "$config_path"). The Link board is Hardware Model v1
+# and needs ZMK v0.3 / Zephyr 3.5; the corneish_zen can stay on a newer ZMK.
 jobs:
-  build:
+  link:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+    with:
+      config_path: config
+      build_matrix_path: build.yaml
+      archive_name: firmware-link
+
+  corneish_zen:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
+    with:
+      config_path: zen-config
+      build_matrix_path: build-zen.yaml
+      archive_name: firmware-corneish-zen
