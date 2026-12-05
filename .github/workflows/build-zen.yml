@@ -1,0 +1,13 @@
+name: Build corneish_zen firmware
+on: [push, pull_request, workflow_dispatch]
+
+# Built against the ZMK revision pinned in zen-config/west.yml (newer than the
+# Link's v0.3). Kept as its own workflow so its artifacts never share a run with
+# build.yml — see the note there.
+jobs:
+  corneish_zen:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
+    with:
+      config_path: zen-config
+      build_matrix_path: build-zen.yaml
+      archive_name: firmware-corneish-zen
