@@ -1,0 +1,6 @@
+# Build matrix for the corneish_zen, built against the ZMK revision pinned in
+# zen-config/west.yml. See build.yaml for the Link (built via config/).
+---
+include:
+  - board: corneish_zen_left@2.0.0//zmk
+  - board: corneish_zen_right@2.0.0//zmk

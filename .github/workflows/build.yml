@@ -1,6 +1,15 @@
-name: Build ZMK firmware
+name: Build Link firmware
 on: [push, pull_request, workflow_dispatch]
 
+# The Link board (zmk-cannonkeys-keyboards) is Hardware Model v1 and needs ZMK
+# v0.3 / Zephyr 3.5, so it has its own workflow + config dir. corneish_zen lives
+# in build-zen.yml on a newer ZMK. Each build must stay in its own workflow RUN:
+# the reusable workflow's merge step matches the run-wide `artifact-*` namespace
+# with delete-merged, so two builds in one run would consume each other's files.
 jobs:
-  build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
+  link:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+    with:
+      config_path: config
+      build_matrix_path: build.yaml
+      archive_name: firmware-link
